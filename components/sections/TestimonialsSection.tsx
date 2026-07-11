@@ -66,7 +66,7 @@ export function TestimonialsSection() {
                 ))}
               </div>
               <p className="text-gray-600 mb-8 relative z-10 italic">
-                "{testimonial.text}"
+                &quot;{testimonial.text}&quot;
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-primary text-xl">

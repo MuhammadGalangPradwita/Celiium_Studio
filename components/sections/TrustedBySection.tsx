@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
+import Image from "next/image";
 
 // Dummy logos for placeholder
 const LOGOS = [
@@ -27,9 +28,11 @@ export function TrustedBySection() {
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className="flex items-center justify-center"
             >
-              <img
+              <Image
                 src={logo.src}
                 alt={logo.name}
+                width={120}
+                height={48}
                 className="h-8 md:h-12 w-auto object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300"
               />
             </motion.div>
