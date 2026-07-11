@@ -34,6 +34,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: baseUrl,
   },
+  icons: {
+    icon: "/images/Logo Celiium Studio No BG.png",
+    apple: "/images/Logo Celiium Studio No BG.png",
+  },
   openGraph: {
     title: "Celiium Studio | Modern Software House",
     description: "Membantu bisnis membangun solusi digital modern melalui layanan pengembangan software end-to-end.",
