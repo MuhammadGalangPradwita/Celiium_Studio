@@ -6,21 +6,21 @@ import { Star, Quote } from "lucide-react";
 
 const TESTIMONIALS = [
   {
-    name: "Budi Santoso",
-    role: "CEO, TechStartup ID",
-    text: "Celiium Studio berhasil membangun aplikasi mobile kami dalam waktu yang sangat singkat dengan kualitas yang luar biasa. Komunikasi sangat transparan.",
+    name: "",
+    role: "",
+    text: "",
     rating: 5,
   },
   {
-    name: "Siti Rahma",
-    role: "Direktur, Yayasan Peduli",
-    text: "Website company profile yang dibuat sangat profesional dan merepresentasikan identitas yayasan kami dengan sempurna. Sangat direkomendasikan!",
+    name: "",
+    role: "",
+    text: "",
     rating: 5,
   },
   {
-    name: "Andi Wijaya",
-    role: "Owner, Kopi Nusantara",
-    text: "Pengerjaan sistem POS kasir sangat rapi dan mudah digunakan oleh karyawan kami. Support setelah perilisan juga sangat responsif.",
+    name: "",
+    role: "",
+    text: "",
     rating: 5,
   },
 ];

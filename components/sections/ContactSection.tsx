@@ -86,7 +86,7 @@ ${data.description}
             viewport={{ once: true }}
             className="lg:col-span-1 space-y-8"
           >
-            <div className="flex gap-4 items-start">
+            {/* <div className="flex gap-4 items-start">
               <div className="w-12 h-12 bg-gray-50 border border-gray-100 shadow-sm rounded-xl flex items-center justify-center text-primary flex-shrink-0">
                 <Mail className="w-6 h-6" />
               </div>
@@ -95,7 +95,7 @@ ${data.description}
                 <p className="text-gray-600">info@celiiumstudio.com</p>
                 <p className="text-gray-500 text-sm">Respon dalam 24 jam</p>
               </div>
-            </div>
+            </div> */}
             
             <div className="flex gap-4 items-start">
               <div className="w-12 h-12 bg-gray-50 border border-gray-100 shadow-sm rounded-xl flex items-center justify-center text-primary flex-shrink-0">

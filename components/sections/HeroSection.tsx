@@ -77,7 +77,7 @@ export function HeroSection() {
               variants={itemVariants}
               className="text-lg text-gray-600 mb-8 max-w-xl leading-relaxed"
             >
-              Celiium Studio membantu bisnis Anda berkembang melalui layanan pengembangan website, aplikasi mobile, dan UI/UX Design berkualitas tinggi dengan teknologi terkini.
+              Celiium Studio membantu bisnis Anda berkembang melalui layanan pengembangan website, aplikasi mobile, dan UI/UX Design dengan teknologi terkini.
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
