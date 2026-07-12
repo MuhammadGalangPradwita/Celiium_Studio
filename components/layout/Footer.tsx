@@ -24,10 +24,10 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-6 font-heading">Quick Links</h4>
             <ul className="space-y-3 text-sm text-gray-400">
-              <li><Link href="/#about" className="hover:text-accent transition-colors">About Us</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors">Services</Link></li>
+              <li><Link href="/#about" className="hover:text-accent transition-colors">Tentang</Link></li>
+              <li><Link href="/#services" className="hover:text-accent transition-colors">Layanan</Link></li>
               <li><Link href="/#portfolio" className="hover:text-accent transition-colors">Portfolio</Link></li>
-              <li><Link href="/#pricing" className="hover:text-accent transition-colors">Pricing</Link></li>
+              <li><Link href="/#pricing" className="hover:text-accent transition-colors">Harga</Link></li>
             </ul>
           </div>
 
@@ -44,7 +44,7 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-6 font-heading">Contact Us</h4>
             <ul className="space-y-3 text-sm text-gray-400">
-              <li>info@celiiumstudio.com</li>
+              {/* <li>info@celiiumstudio.com</li> */}
               <li>+62 856 4738 4396</li>
               <li>Bandung, Indonesia</li>
             </ul>
