@@ -145,7 +145,7 @@ const PRICING_PLANS = [
   {
     name: "Custom",
     category: "UI/UX",
-    price: "Rp. 5.200.000",
+    price: "By Quotation",
     desc: "UI/UX sesuai kebutuhan bisnis",
     features: [
       "Jumlah Screen Fleksibel",

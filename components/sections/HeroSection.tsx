@@ -6,10 +6,17 @@ import { ArrowRight, Code2, Layout, Smartphone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
+const getMonthsExperience = () => {
+  const startDate = new Date("2026-03-01"); // Celiium Studio start date
+  const currentDate = new Date();
+  const months = (currentDate.getFullYear() - startDate.getFullYear()) * 12 + (currentDate.getMonth() - startDate.getMonth());
+  return `${Math.max(4, months)}+`;
+};
+
 const STATS = [
   { value: "3+", label: "Project Completed" },
   { value: "3+", label: "Happy Clients" },
-  { value: "4+", label: "Months Experience" },
+  { value: getMonthsExperience(), label: "Months Experience" },
   { value: "98%", label: "Client Satisfaction" },
 ];
 

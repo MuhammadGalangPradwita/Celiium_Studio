@@ -48,7 +48,7 @@ export function Footer() {
               <li>+62 856 4738 4396</li>
               <li>Bandung, Indonesia</li>
             </ul>
-          </div>
+          </div>  
         </div>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
