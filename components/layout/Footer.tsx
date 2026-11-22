@@ -1,61 +1,113 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 
+const COLUMNS = [
+  {
+    title: "Perusahaan",
+    links: [
+      { label: "Tentang", href: "/#about" },
+      { label: "Portofolio", href: "/#portfolio" },
+      { label: "Harga", href: "/#pricing" },
+      { label: "Kontak", href: "/#contact" },
+    ],
+  },
+  {
+    title: "Layanan",
+    links: [
+      { label: "Website Development", href: "/#services" },
+      { label: "Mobile App Development", href: "/#services" },
+      { label: "UI/UX Design", href: "/#services" },
+      { label: "Custom Software", href: "/#services" },
+    ],
+  },
+  {
+    title: "Sumber Daya",
+    links: [
+      { label: "FAQ", href: "/#faq" },
+      { label: "Semua Proyek", href: "/portfolio" },
+      { label: "Konsultasi Gratis", href: "/#contact" },
+    ],
+  },
+  {
+    title: "Kontak",
+    links: [
+      { label: "+62 856 4738 4396", href: "tel:+6285647384396" },
+      { label: "Bandung, Indonesia", href: "/#contact" },
+    ],
+  },
+];
+
+const SOCIALS = [
+  { label: "Instagram", href: "https://instagram.com/celiiumstudio" },
+  { label: "LinkedIn", href: "https://linkedin.com/company/celiiumstudio" },
+  { label: "WhatsApp", href: "https://wa.me/6285647384396" },
+];
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-secondary text-white pt-16 pb-8">
-      <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div className="space-y-4">
-             <Link href="/" className="flex items-center">
-              <img 
-                src="/images/Logo Celiium Studio No BG.png" 
-                alt="Celiium Studio" 
-                className="h-10 w-auto lg:h-12 object-contain"
-              />
-          </Link>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Membantu bisnis membangun solusi digital modern melalui layanan pengembangan software end-to-end dengan teknologi terkini.
-            </p>
-          </div>
+    <footer className="relative isolate mt-12 overflow-hidden text-white lg:mt-16">
+      {/* Gradasi mengikuti warna brand: biru primary -> ungu */}
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(115deg,#0373FF_0%,#4F6FF5_45%,#A78BFA_100%)]" />
 
-          <div>
-            <h4 className="text-lg font-semibold mb-6 font-heading">Quick Links</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li><Link href="/#about" className="hover:text-accent transition-colors">Tentang</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors">Layanan</Link></li>
-              <li><Link href="/#portfolio" className="hover:text-accent transition-colors">Portfolio</Link></li>
-              <li><Link href="/#pricing" className="hover:text-accent transition-colors">Harga</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-6 font-heading">Services</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li><Link href="/#services" className="hover:text-accent transition-colors">Website Development</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors">Mobile App Development</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors">UI/UX Design</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors">Custom Software</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-6 font-heading">Contact Us</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
-              {/* <li>info@celiiumstudio.com</li> */}
-              <li>+62 856 4738 4396</li>
-              <li>Bandung, Indonesia</li>
-            </ul>
-          </div>  
+      <Container className="relative pt-14 pb-10 lg:pt-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-10 select-none text-center lg:mt-6"
+        >
+          <span className="font-heading block whitespace-nowrap bg-gradient-to-b from-white/25 to-white/[0.05] bg-clip-text py-[0.06em] text-[18vw] font-extrabold leading-[0.78] tracking-[-0.04em] text-transparent">
+            CELIIUM
+          </span>
         </div>
 
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
-          <p>© {currentYear} Celiium Studio. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <Link href="#" className="hover:text-accent transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-accent transition-colors">Terms of Service</Link>
+        {/* Kolom link */}
+        <div className="mt-12 grid grid-cols-2 gap-10 lg:mt-14 lg:grid-cols-4 lg:gap-12">
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h4 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-white/55">
+                {col.title}
+              </h4>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-white/85 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Baris bawah */}
+        <div className="mt-14 flex flex-col flex-wrap gap-6 border-t border-white/20 pt-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap gap-3">
+            {SOCIALS.map((s) => (
+              <Link
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wide text-white/90 transition-colors hover:bg-white/20 hover:text-white"
+              >
+                {s.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/70 md:justify-end md:pr-14">
+            <p>© {currentYear} Celiium Studio. All rights reserved.</p>
+            <Link href="#" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="#" className="transition-colors hover:text-white">
+              Terms of Service
+            </Link>
           </div>
         </div>
       </Container>

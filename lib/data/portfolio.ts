@@ -7,7 +7,7 @@ export const PORTFOLIO_ITEMS = [
     category: "Website",
     industry: "Konsultan",
     tech: "",
-    image: "/images/portofolio/symbiosis.png",
+    image: "/images/portofolio/symbiosis.webp",
     link: "https://symbiosisindonesia.com",
   },
   {
@@ -16,7 +16,7 @@ export const PORTFOLIO_ITEMS = [
     category: "Dashboard",
     industry: "Pendidikan",
     tech: "",
-    image: "/images/portofolio/sdqu_Al-Kautsar.png",
+    image: "/images/portofolio/sdqu_Al-Kautsar.webp",
     link: "https://finance.alkautsardharmasraya.or.id/login",
   },
   {
@@ -25,7 +25,7 @@ export const PORTFOLIO_ITEMS = [
     category: "Website",
     industry: "Fashion",
     tech: "Next.js, Laravel",
-    image: "/images/portofolio/worn-out.png",
+    image: "/images/portofolio/worn-out.webp",
     link: "https://battle.wornoutenthusiast.com",
   },
 ];

@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE } from "@/lib/site";
 import { Inter, Poppins, Geist } from "next/font/google";
 import "./globals.css";
+import { GridBackground } from "@/components/ui/GridBackground";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
@@ -20,44 +22,53 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-const baseUrl = "https://celiiumstudio.com";
+const BASE = SITE.url;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(BASE),
   title: {
-    default: "Celiium Studio | Modern Software House & Digital Solutions",
-    template: "%s | Celiium Studio",
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "Celiium Studio membantu bisnis membangun solusi digital modern melalui layanan pengembangan software end-to-end dengan proses transparan dan teknologi terkini.",
-  keywords: ["Software House", "Web Development", "Mobile App Development", "UI/UX Design", "Jakarta", "Indonesia", "Celiium Studio"],
+  description: SITE.description,
+  keywords: [
+    "Software House",
+    "Jasa Pembuatan Website",
+    "Web Development",
+    "Mobile App Development",
+    "UI/UX Design",
+    "Custom Software",
+    "Software House Bandung",
+    "Bandung",
+    "Indonesia",
+    SITE.name,
+  ],
+  authors: [{ name: SITE.name, url: BASE }],
+  creator: SITE.name,
+  publisher: SITE.name,
   alternates: {
-    canonical: baseUrl,
-  },
-  icons: {
-    icon: "/images/Logo Celiium Studio No BG.png",
-    apple: "/images/Logo Celiium Studio No BG.png",
+    canonical: "/",
   },
   openGraph: {
-    title: "Celiium Studio | Modern Software House",
-    description: "Membantu bisnis membangun solusi digital modern melalui layanan pengembangan software end-to-end.",
-    url: baseUrl,
-    siteName: "Celiium Studio",
+    title: SITE.title,
+    description: SITE.description,
+    url: BASE,
+    siteName: SITE.name,
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Celiium Studio - Transformasi Digital Bisnis Anda",
+        alt: `${SITE.name} — Simplify Operations. Build Better Systems.`,
       },
     ],
-    locale: "id_ID",
+    locale: SITE.locale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Celiium Studio | Modern Software House",
-    description: "Membantu bisnis membangun solusi digital modern melalui layanan pengembangan software end-to-end.",
+    title: SITE.title,
+    description: SITE.description,
     images: ["/og-image.jpg"],
     creator: "@celiiumstudio",
   },
@@ -72,6 +83,20 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: true,
+  },
+};
+
+/** Next 15 memisahkan viewport dari metadata. themeColor mewarnai bilah
+ *  browser di Android dan Safari iOS. */
+export const viewport: Viewport = {
+  themeColor: "#0373FF",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -80,8 +105,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={cn(inter.variable, poppins.variable, "font-sans", geist.variable)}>
-      <body className="antialiased flex flex-col min-h-screen">
+    <html lang="id-ID" className={cn(inter.variable, poppins.variable, "font-sans", geist.variable)}>
+      <body className="antialiased flex flex-col min-h-screen relative bg-white">
+        <GridBackground />
         <Navbar />
         <main className="flex-1 pt-20">{children}</main>
         <Footer />

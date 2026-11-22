@@ -16,7 +16,7 @@ const TECHNOLOGIES = [
 
 export function TechnologySection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-transparent">
       <Container>
         <div className="text-center max-w-2xl mx-auto mb-16">
           <motion.h2 

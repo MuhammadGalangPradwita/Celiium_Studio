@@ -2,30 +2,26 @@
 
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Code2, Layout, Smartphone } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { cn } from "@/lib/utils";
 
-const getMonthsExperience = () => {
-  const startDate = new Date("2026-03-01"); // Celiium Studio start date
-  const currentDate = new Date();
-  const months = (currentDate.getFullYear() - startDate.getFullYear()) * 12 + (currentDate.getMonth() - startDate.getMonth());
-  return `${Math.max(4, months)}+`;
-};
-
-const STATS = [
-  { value: "3+", label: "Project Completed" },
-  { value: "3+", label: "Happy Clients" },
-  { value: getMonthsExperience(), label: "Months Experience" },
-  { value: "98%", label: "Client Satisfaction" },
+const LOGOS = [
+  { name: "Client 1", src: "/images/clients/logo1.svg" },
+  { name: "Client 2", src: "/images/clients/logo2.svg" },
+  { name: "Client 3", src: "/images/clients/logo3.svg" },
 ];
+
+/** Daftar untuk baris berjalan: diulang agar cukup lebar, lalu digandakan
+ *  dua kali supaya animasi -50% -> 0 menyambung mulus. */
+const BASE = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];
+const MARQUEE = [...BASE, ...BASE];
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.15,
     },
   },
 };
@@ -44,137 +40,84 @@ const itemVariants: Variants = {
 
 export function HeroSection() {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-white">
-      {/* Premium Background Gradients */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-100/50 blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-100/50 blur-[120px]" />
-      </div>
-
+    <section
+      id="beranda"
+      className="relative overflow-hidden bg-transparent pt-[clamp(8rem,30vh,18.75rem)] pb-[clamp(3rem,8vh,5rem)]"
+    >
       <Container>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-
-          {/* Left Content */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="max-w-2xl"
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-col items-center text-center"
+        >
+          {/* Headline */}
+          <motion.h1
+            variants={itemVariants}
+            className="font-heading max-w-[880px] text-4xl font-bold leading-[1.2] tracking-[-0.025em] text-secondary sm:text-5xl lg:text-[66px]"
           >
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-primary text-sm font-medium mb-6 border border-blue-100">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              Transformasi Digital Bisnis Anda
-            </motion.div>
+            “Simplify Operations. Build Better Systems.”
+          </motion.h1>
 
-            <motion.h1
-              variants={itemVariants}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] text-secondary font-heading mb-6"
+          {/* Subheadline */}
+          <motion.p
+            variants={itemVariants}
+            className="mt-7 max-w-[900px] text-base leading-relaxed text-gray-500 lg:text-lg"
+          >
+            Celiium Studio membantu bisnis Anda berkembang melalui layanan
+            pengembangan website, aplikasi mobile, dan UI/UX Design dengan
+            teknologi terkini.
+          </motion.p>
+
+          {/* CTA: dua tombol di dalam satu wadah pill putih */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-11 flex w-full flex-col gap-3 rounded-[2rem] bg-white p-3 shadow-[0_20px_44px_-22px_rgba(20,30,70,0.3)] sm:w-auto sm:flex-row sm:items-center sm:gap-3.5 sm:rounded-full"
+          >
+            <Link
+              href="/#contact"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-blue-700"
             >
-              Bangun Solusi <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                Digital Modern
-              </span>{" "}
-              Bersama Kami
-            </motion.h1>
-
-            <motion.p
-              variants={itemVariants}
-              className="text-lg text-gray-600 mb-8 max-w-xl leading-relaxed"
+              Konsultasi Gratis
+            </Link>
+            <Link
+              href="/#portfolio"
+              className="inline-flex items-center justify-center rounded-full border border-gray-200/80 bg-white px-9 py-4 text-base font-semibold text-gray-700 transition-colors hover:bg-gray-50"
             >
-              Celiium Studio membantu bisnis Anda berkembang melalui layanan pengembangan website, aplikasi mobile, dan UI/UX Design dengan teknologi terkini.
-            </motion.p>
-
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/#contact"
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-primary rounded-full hover:bg-blue-700 transition-colors hover:scale-105"
-              >
-                Konsultasi Gratis
-              </Link>
-              <Link
-                href="/#portfolio"
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-secondary bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition-colors hover:scale-105"
-              >
-                Lihat Portofolio
-              </Link>
-            </motion.div>
+              Lihat Portofolio
+            </Link>
           </motion.div>
 
-          {/* Right Content - Abstract Hero Graphic */}
+          {/* Partner & Klien — bagian dari layar hero, sesuai desain */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative lg:h-[600px] hidden md:block"
+            variants={itemVariants}
+            className="mt-[clamp(3rem,7vh,5rem)] w-full"
           >
-            <div className="absolute inset-0 bg-gradient-to-tr from-blue-50 to-cyan-50 rounded-3xl overflow-hidden border border-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)]">
-              {/* Decorative Elements simulating a modern UI */}
-              <div className="absolute top-8 left-8 right-8 bottom-8 rounded-2xl bg-white shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-                <div className="h-12 border-b border-gray-50 flex items-center px-4 gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-400" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                  <div className="w-3 h-3 rounded-full bg-green-400" />
-                </div>
-                <div className="p-8 grid grid-cols-2 gap-6 opacity-80 h-full">
-                  <div className="space-y-4">
-                    <div className="h-8 w-3/4 bg-gray-100 rounded-lg animate-pulse" />
-                    <div className="h-4 w-full bg-gray-50 rounded animate-pulse" />
-                    <div className="h-4 w-5/6 bg-gray-50 rounded animate-pulse" />
-                    <div className="h-32 w-full bg-blue-50 rounded-xl mt-6 flex items-center justify-center">
-                      <Code2 className="w-8 h-8 text-primary/40" />
-                    </div>
-                  </div>
-                  <div className="space-y-6">
-                    <div className="h-24 w-full bg-cyan-50 rounded-xl flex items-center justify-center">
-                      <Layout className="w-8 h-8 text-accent/40" />
-                    </div>
-                    <div className="h-24 w-full bg-purple-50 rounded-xl flex items-center justify-center">
-                      <Smartphone className="w-8 h-8 text-purple-400/40" />
-                    </div>
-                  </div>
-                </div>
+            <p className="font-heading text-base font-bold text-secondary">
+              Partner &amp; Klien
+            </p>
+            {/* Logo berjalan. Daftar digandakan dua kali supaya loop mulus,
+                dan baris berhenti saat kursor masuk agar logo bisa di-hover. */}
+            <div className="group/marquee relative mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_88%,transparent_100%)]">
+              <div className="flex w-max items-center gap-x-10 pr-10 sm:gap-x-14 sm:pr-14 animate-marquee-ltr group-hover/marquee:[animation-play-state:paused]">
+                {MARQUEE.map((logo, i) => (
+                  <Image
+                    key={`${logo.name}-${i}`}
+                    src={logo.src}
+                    alt={i < LOGOS.length ? logo.name : ""}
+                    aria-hidden={i >= LOGOS.length}
+                    width={160}
+                    height={48}
+                    /* Wajib eager: logo duplikat berada di luar layar saat
+                       halaman dibuka, dan dengan lazy loading bagian kanan
+                       baris tampil kosong sampai sempat ter-observe. */
+                    loading="eager"
+                    className="h-8 w-auto flex-none object-contain grayscale opacity-60 transition duration-300 hover:grayscale-0 hover:opacity-100 md:h-11"
+                  />
+                ))}
               </div>
             </div>
-
-            {/* Floating Badge */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute -left-6 top-1/4 bg-white p-4 rounded-2xl shadow-[0_20px_40px_rgb(0,0,0,0.08)] border border-gray-100 flex items-center gap-4"
-            >
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <span className="text-xl font-bold text-primary">98%</span>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-secondary">Client Satisfaction</p>
-                <p className="text-xs text-gray-500">Based on recent projects</p>
-              </div>
-            </motion.div>
           </motion.div>
-        </div>
-
-        {/* Company Statistics */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-20 pt-10 border-t border-gray-100"
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 text-center md:text-left">
-            {STATS.map((stat, index) => (
-              <div key={index} className="flex flex-col gap-2">
-                <span className="text-3xl lg:text-4xl font-bold text-secondary font-heading">
-                  {stat.value}
-                </span>
-                <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
         </motion.div>
       </Container>
     </section>

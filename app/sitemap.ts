@@ -1,32 +1,22 @@
-import type { Metadata } from "next";
+import type { MetadataRoute } from "next";
+import { SITE, absoluteUrl } from "@/lib/site";
 
-export default function sitemap() {
-  const baseUrl = "https://celiiumstudio.com";
-  
+/** Hanya memuat route yang benar-benar ada. */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE.url,
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/portfolio`,
-      lastModified: new Date(),
+      url: absoluteUrl("/portfolio"),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.5,
     },
   ];
 }

@@ -13,7 +13,7 @@ const LOGOS = [
 
 export function TrustedBySection() {
   return (
-    <section className="py-12 border-b border-gray-100 bg-gray-50/50">
+    <section className="py-12 border-b border-gray-100/60 bg-transparent">
       <Container>
         <p className="text-center text-sm font-medium text-gray-500 mb-8 uppercase tracking-widest">
           Partner & Klien

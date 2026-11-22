@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/sections/HeroSection";
-import { TrustedBySection } from "@/components/sections/TrustedBySection";
 import dynamic from "next/dynamic";
 
 const AboutSection = dynamic(() => import("@/components/sections/AboutSection").then(mod => mod.AboutSection), { ssr: true });
@@ -11,6 +10,8 @@ const FAQSection = dynamic(() => import("@/components/sections/FAQSection").then
 const ContactSection = dynamic(() => import("@/components/sections/ContactSection").then(mod => mod.ContactSection), { ssr: true });
 
 import type { Metadata } from "next";
+import { FAQS } from "@/lib/data/faq";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Celiium Studio | Jasa Pembuatan Website & Aplikasi Modern",
@@ -21,25 +22,69 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  /** Structured data. Nama, alamat, dan telepon disamakan persis dengan
+   *  yang tampil di section Kontak — sebelumnya di sini tertulis alamat
+   *  Jakarta dan nomor +6281234567890 yang tidak ada di halaman mana pun. */
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Celiium Studio",
-    "image": "https://celiiumstudio.com/og-image.jpg",
-    "description": "Software house penyedia layanan pembuatan website, aplikasi mobile, dan UI/UX design.",
-    "url": "https://celiiumstudio.com",
-    "telephone": "+6281234567890",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Jl. Teknologi No. 10",
-      "addressLocality": "Jakarta Selatan",
-      "addressCountry": "ID"
-    },
-    "priceRange": "$$",
-    "sameAs": [
-      "https://instagram.com/celiiumstudio",
-      "https://linkedin.com/company/celiiumstudio"
-    ]
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SITE.url}/#business`,
+        name: "Celiium Studio",
+        image: absoluteUrl("/og-image.jpg"),
+        logo: absoluteUrl("/images/Logo Celiium Studio No BG.png"),
+        description:
+          "Software house yang membantu bisnis membangun website, aplikasi mobile, UI/UX design, dan custom software.",
+        url: SITE.url,
+        telephone: SITE.contact.phone,
+        email: SITE.contact.email,
+        priceRange: SITE.priceRange,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE.address.street,
+          addressLocality: SITE.address.locality,
+          addressRegion: SITE.address.region,
+          postalCode: SITE.address.postalCode,
+          addressCountry: SITE.address.country,
+        },
+        areaServed: { "@type": "Country", name: "Indonesia" },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [...SITE.openingHours.days],
+            opens: SITE.openingHours.opens,
+            closes: SITE.openingHours.closes,
+          },
+        ],
+        sameAs: [SITE.social.instagram, SITE.social.linkedin],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Layanan Celiium Studio",
+          itemListElement: SITE.services.map((nama) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: nama },
+          })),
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        url: SITE.url,
+        name: "Celiium Studio",
+        inLanguage: SITE.language,
+        publisher: { "@id": `${SITE.url}/#business` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE.url}/#faq`,
+        mainEntity: FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
   };
 
   return (
@@ -49,7 +94,6 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection />
-      <TrustedBySection />
       <AboutSection />
       <ServicesSection />
       <PricingSection />

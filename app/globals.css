@@ -57,6 +57,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* tinggi navbar melayang + jarak aman, supaya judul section
+     tidak tertutup saat anchor diklik */
+  scroll-padding-top: 120px;
 }
 
 body {
@@ -120,5 +123,28 @@ h1, h2, h3, h4, h5, h6 {
   }
   html {
     @apply font-sans;
+  }
+}
+/* Baris logo berjalan dari kiri ke kanan.
+   Track berisi daftar logo yang digandakan persis dua kali, jadi geser
+   -50% -> 0 menghasilkan perulangan yang mulus tanpa loncatan. */
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 30s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-ltr {
+    animation: none;
+    transform: none;
   }
 }
