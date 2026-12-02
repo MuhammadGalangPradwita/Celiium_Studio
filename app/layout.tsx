@@ -6,6 +6,7 @@ import { GridBackground } from "@/components/ui/GridBackground";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
@@ -112,6 +113,7 @@ export default function RootLayout({
         <main className="flex-1 pt-20">{children}</main>
         <Footer />
         <BackToTop />
+        <WhatsAppFloat />
         <Toaster />
       </body>
     </html>

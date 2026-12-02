@@ -2,34 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { MessageCircle, Star } from "lucide-react";
-
-const TESTIMONIALS = [
-  {
-    name: "Nama Klien",
-    role: "Founder — Nama Perusahaan",
-    text: "[Tulis testimoni klien di sini — misalnya soal proses kerja, komunikasi tim, dan hasil setelah sistem dipakai.]",
-    rating: 5,
-  },
-  {
-    name: "Nama Klien",
-    role: "Operasional — Nama Perusahaan",
-    text: "[Tulis testimoni klien di sini — misalnya perubahan pada proses operasional setelah memakai solusi dari Celiium Studio.]",
-    rating: 5,
-  },
-  {
-    name: "Nama Klien",
-    role: "Owner — Nama Perusahaan",
-    text: "[Tulis testimoni klien di sini — misalnya soal ketepatan waktu pengerjaan dan dukungan setelah proyek selesai.]",
-    rating: 5,
-  },
-  {
-    name: "Nama Klien",
-    role: "Marketing — Nama Perusahaan",
-    text: "[Tulis testimoni klien di sini — misalnya dampak website baru terhadap jumlah pertanyaan yang masuk.]",
-    rating: 5,
-  },
-];
+import { Star } from "lucide-react";
+import { TESTIMONIALS } from "@/lib/data/testimonials";
 
 /** Titik sudut kotak seleksi ala Figma */
 const HANDLES = [
@@ -72,7 +46,15 @@ function TestimonialRow({
 }
 
 export function TestimonialsSection() {
-  const loop = [...TESTIMONIALS, ...TESTIMONIALS];
+  /* Satu "set" harus lebih tinggi dari kotaknya supaya animasi -50% tetap
+     menyambung. Testimoni digandakan sampai minimal 4 kartu dulu, baru
+     di-loop dua kali persis seperti sebelumnya. */
+  const MIN_CARDS = 4;
+  const base = Array.from(
+    { length: Math.ceil(MIN_CARDS / TESTIMONIALS.length) },
+    () => TESTIMONIALS
+  ).flat();
+  const loop = [...base, ...base];
 
   return (
     <section

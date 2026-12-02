@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import {
   Phone,
@@ -407,19 +408,19 @@ ${data.description}
               <p className="pt-1 text-xs leading-relaxed text-gray-400">
                 Dengan mengirim formulir ini, Anda setuju data di atas digunakan
                 untuk menghubungi Anda kembali. Pertanyaan umum ada di{" "}
-                <a
+                <Link
                   href="/#faq"
                   className="font-semibold text-secondary hover:underline"
                 >
                   FAQ
-                </a>
+                </Link>
                 , dan rincian paket di{" "}
-                <a
+                <Link
                   href="/#pricing"
                   className="font-semibold text-secondary hover:underline"
                 >
                   Harga
-                </a>
+                </Link>
                 .
               </p>
 
@@ -444,12 +445,12 @@ ${data.description}
 
             <p className="mt-6 text-center text-sm text-gray-500">
               Belum yakin memilih layanan?{" "}
-              <a
+              <Link
                 href="/#pricing"
                 className="font-semibold text-secondary hover:underline"
               >
                 Lihat Paket
-              </a>
+              </Link>
             </p>
           </motion.div>
         </div>

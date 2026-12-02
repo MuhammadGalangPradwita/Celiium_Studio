@@ -4,17 +4,26 @@ import { motion, Variants } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-
-const LOGOS = [
-  { name: "Client 1", src: "/images/clients/logo1.svg" },
-  { name: "Client 2", src: "/images/clients/logo2.svg" },
-  { name: "Client 3", src: "/images/clients/logo3.svg" },
-];
+import { LOGOS } from "@/lib/data/clients";
 
 /** Daftar untuk baris berjalan: diulang agar cukup lebar, lalu digandakan
  *  dua kali supaya animasi -50% -> 0 menyambung mulus. */
-const BASE = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];
+const BASE = [...LOGOS, ...LOGOS, ...LOGOS];
 const MARQUEE = [...BASE, ...BASE];
+
+/* Yang dipatok adalah LAJUNYA, bukan durasinya. Animasi bergerak sejauh 50%
+   lebar treknya sendiri, jadi kalau durasi dibuat tetap, setiap penambahan
+   logo otomatis mempercepat gerakan. Di sini durasi dihitung dari lebar trek
+   supaya lajunya konsisten berapa pun jumlah logonya. */
+const LOGO_HEIGHT = 44; // md:h-11
+const LOGO_GAP = 56; // sm:gap-x-14
+const SPEED_PX_PER_SEC = 35;
+
+const TRACK_WIDTH = MARQUEE.reduce(
+  (total, logo) => total + (logo.w / logo.h) * LOGO_HEIGHT + LOGO_GAP,
+  0
+);
+const MARQUEE_DURATION = `${(TRACK_WIDTH / 2 / SPEED_PX_PER_SEC).toFixed(1)}s`;
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -99,7 +108,10 @@ export function HeroSection() {
             {/* Logo berjalan. Daftar digandakan dua kali supaya loop mulus,
                 dan baris berhenti saat kursor masuk agar logo bisa di-hover. */}
             <div className="group/marquee relative mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_88%,transparent_100%)]">
-              <div className="flex w-max items-center gap-x-10 pr-10 sm:gap-x-14 sm:pr-14 animate-marquee-ltr group-hover/marquee:[animation-play-state:paused]">
+              <div
+                style={{ animationDuration: MARQUEE_DURATION }}
+                className="flex w-max items-center gap-x-10 pr-10 sm:gap-x-14 sm:pr-14 animate-marquee-ltr group-hover/marquee:[animation-play-state:paused]"
+              >
                 {MARQUEE.map((logo, i) => (
                   <Image
                     key={`${logo.name}-${i}`}
